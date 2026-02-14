@@ -14,6 +14,8 @@ public class App {
         System.out.println("[LOG] Lancement de l'application...");
         System.out.println("Bienvenue dans votre gestionnaire de tâches !");
 
+        GestionTache.ajouterTache(taches, "Faire les courses", "Acheter du lait, du pain et des œufs");
+
         while(run){
             System.out.println("Actions disponibles :  ");
             System.out.println("1. Ajouter une tâche");
@@ -25,6 +27,8 @@ public class App {
             Scanner scanner = new Scanner(System.in);
             int choix = scanner.nextInt();
 
+            try {
+
             switch (choix) {
                 case 1:
                     System.out.println("Entrez le nom de la tâche :");
@@ -33,12 +37,15 @@ public class App {
                     System.out.println("Entrez la description de la tâche :");
                     String description = scanner.nextLine();
                     GestionTache.ajouterTache(taches, nom, description);
+                    scanner.close();
                     break;
                 case 2:
-                    System.out.println("")
                     ListingTache.afficherTaches(taches);
                     break;
                 case 3:
+                    ListingTache.afficherTaches(tachesDone);
+                    break;
+                case 4:
                     System.out.println("Entrez le nom de la tâche à marquer comme faite :");
                     scanner.nextLine(); 
                     String nomDone = scanner.nextLine();
@@ -46,10 +53,14 @@ public class App {
                     String descriptionDone = scanner.nextLine();
                     GestionTache.doneTache(taches, tachesDone, nomDone, descriptionDone);
                     break;
-                case 4:
+                case 5:
                     run = false;
                     System.out.println("[LOG] Fermeture de l'application...");
             }
-        }
+
+            } catch (Exception e){
+                System.out.println(e.getMessage());
+            }
+        } 
     }
 }
