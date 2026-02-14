@@ -6,7 +6,7 @@
 - Ajouter un nouveau projet depuis le dossier téléchargé
 - Lancement du projet java depuis App.java (racine)
 
-# VSCODE
+## VSCODE
 
 - Télécharger le projet (git clone ou téléchargement en .zip)
 - Ajouter les extensions : (file -> Preferences -> Extensions)
