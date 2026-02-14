@@ -17,16 +17,15 @@ public class GestionTacheTest {
     public void testAjouterTache() {
         // Test de l'ajout d'une tâche
         List<Tache> taches = new java.util.ArrayList<>();
-        boolean result = gestionTache.ajouterTache(taches ,"test", "test");
-        org.junit.Assert.assertTrue(result);
+        gestionTache.ajouterTache(taches ,"test", "test");
+        org.junit.Assert.assertEquals(1, taches.size());
     }
 
     @org.junit.Test
-    public void testSupprimerTache() {
-        // Test de la suppression d'une tâche
-        String nomTache = "Test Tâche à supprimer";
-        gestionTache.ajouterTache(nomTache, "Description");
-        boolean result = gestionTache.supprimerTache(nomTache);
-        org.junit.Assert.assertTrue(result);
+    public void testAjouterTacheError() {
+        // Test de l'ajout d'une t^ache avec des valeurs nulles
+        List<Tache> taches = new java.util.ArrayList<>();
+        gestionTache.ajouterTache(taches ,null, null);
+        org.junit.Assert.assertEquals(0, taches.size());
     }
 }

@@ -7,6 +7,10 @@ import main.com.iut.tma.Modele.Tache;
 public class GestionTache {
 
     public static void ajouterTache(List<Tache> taches, String nom, String description) {
+        if(nom == null || description == null) {
+            ItemTacheNullException.error("Le nom et la description de la tâche ne peuvent pas être nuls.");
+            return;
+        }
         Tache nouvelleTache = new Tache(nom, description, false);
         taches.add(nouvelleTache);
     }
