@@ -16,6 +16,8 @@ public class App {
 
         GestionTache.ajouterTache(taches, "Faire les courses", "Acheter du lait, du pain et des œufs");
 
+        Scanner scanner = new Scanner(System.in);
+
         while(run){
             System.out.println("Actions disponibles :  ");
             System.out.println("1. Ajouter une tâche");
@@ -24,7 +26,6 @@ public class App {
             System.out.println("4. Marquer une tâche comme faite");
             System.out.println("5. Quitter");
 
-            Scanner scanner = new Scanner(System.in);
             int choix = scanner.nextInt();
 
             try {
@@ -37,7 +38,6 @@ public class App {
                     System.out.println("Entrez la description de la tâche :");
                     String description = scanner.nextLine();
                     GestionTache.ajouterTache(taches, nom, description);
-                    scanner.close();
                     break;
                 case 2:
                     ListingTache.afficherTaches(taches);
@@ -62,5 +62,6 @@ public class App {
                 System.out.println(e.getMessage());
             }
         } 
+        scanner.close();
     }
 }

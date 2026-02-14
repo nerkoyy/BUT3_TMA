@@ -19,5 +19,7 @@ public class ListingTache {
             System.out.println("Fait : " + (tache.isDone() ? "Oui" : "Non"));
             i++;
         }
+
+        System.out.println("-------------------");
     }
 }
